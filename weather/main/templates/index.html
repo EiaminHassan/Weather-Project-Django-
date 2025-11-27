@@ -1,0 +1,49 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Weather App</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+    <h1>Weather App</h1>
+
+    <form method="post">
+        {% csrf_token %}
+        <input type="text" name="city" placeholder="Enter city name">
+        <button type="submit">Search</button>
+    </form>
+
+    {% if error %}
+        <div class="error">{{ error }}</div>
+    {% endif %}
+
+    {% if weather %}
+        <div class="card weather">
+            <h2>{{ weather.city }}</h2>
+            <div class="meta">{{ weather.description|title }}</div>
+
+            <img src="https://openweathermap.org/img/wn/{{ weather.icon }}@2x.png" alt="Weather icon">
+
+            <p><strong>Temperature:</strong> {{ weather.temperature }} °C</p>
+            <p><strong>Humidity:</strong> {{ weather.humidity }} %</p>
+            <p><strong>Pressure:</strong> {{ weather.pressure }} hPa</p>
+        </div>
+    {% endif %}
+
+    {% if recent_searches %}
+        <div class="card recent">
+            <h3>Recent Searches</h3>
+            <ul>
+                {% for search in recent_searches %}
+                    <li>
+                        <span><strong>{{ search.city_name }}</strong></span>
+                        <span>{{ search.temperature }}°C — {{ search.description|title }}</span>
+                    </li>
+                {% endfor %}
+            </ul>
+        </div>
+    {% endif %}
+</body>
+</html>
