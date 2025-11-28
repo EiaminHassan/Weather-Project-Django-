@@ -1,8 +1,7 @@
 import requests
 from django.shortcuts import render
 from .models import SearchHistory
-
-API_KEY = "4875b9c9cb85ec16625dcca8a3b05f7a"
+from django.conf import settings
 
 def index(request):
     weather = error = None
@@ -14,7 +13,7 @@ def index(request):
             try:
                 resp = requests.get(
                     f"https://api.openweathermap.org/data/2.5/weather",
-                    params={"q": city, "appid": API_KEY, "units": "metric"},
+                    params={"q": city, "appid": settings.WEATHER_API_KEY, "units": "metric"},
                     timeout=5
                 )
                 data = resp.json()
